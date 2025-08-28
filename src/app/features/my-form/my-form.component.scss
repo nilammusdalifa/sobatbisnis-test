@@ -1,12 +1,70 @@
 .container {
+  display: grid;
+  gap: 16px;
+  max-width: 520px;
+
   .field {
-    display: flex;
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
     gap: 8px;
-    border-radius: 8px;
+    align-items: center;
+
+    .label {
+      grid-column: 1 / -1;
+      font-weight: 600;
+    }
+
+    input {
+      padding: 8px 10px;
+      border: 1px solid #d0d5dd;
+      border-radius: 8px;
+    }
+
+    .btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #d0d5dd;
+      background: #fff;
+      cursor: pointer;
+
+      &.primary {
+        background: #2f80ed;
+        color: #fff;
+        border-color: #2f80ed;
+      }
+
+      &.ghost {
+        background: #fff;
+      }
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+    }
   }
 
-  .table-name {
-    display: flex;
+  .error {
+    color: #d92d20;
+  }
+
+  .list-table {
+    overflow-x: auto;
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+
+      th, td {
+        text-align: left;
+        padding: 8px 10px;
+        border-bottom: 1px solid #eee;
+      }
+    }
+  }
+
+  .empty {
+    color: #667085;
+    font-style: italic;
   }
 }

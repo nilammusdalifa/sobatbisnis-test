@@ -1,15 +1,35 @@
 <div class="container">
-  <form [formGroup]="form" (ngSubmit)="onSubmit()">
-    <label for="Name" class="field">
-      <span>Name</span>
-      <input type="text" formControlName="name" placeholder="Jane Doe">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <label class="field">
+      <span class="label">Name</span>
+      <input type="text" formControlName="name" placeholder="Jane Doe" />
+      <button type="button" (click)="clear()" class="btn ghost">Clear</button>
+      <button type="submit" class="btn primary" [disabled]="form.invalid">Submit</button>
     </label>
+
+    <small class="error" *ngIf="hasError('required')">
+      Name is required
+    </small>
   </form>
 
-  <table>
-    <thead class="table-name">List Names</thead>
-    <tbody *ngFor="let name of listNames">
-      <tr>{{ name }}</tr>
-    </tbody>
-  </table>
+  <div class="list-table" *ngIf="listNames.length; else emptyState">
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 64px;">#</th>
+          <th>Name</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let name of listNames; let i = index; trackBy: trackByIdx">
+          <td>{{ i + 1 }}</td>
+          <td>{{ name }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #emptyState>
+    <p class="empty">No Data</p>
+  </ng-template>
 </div>
