@@ -1,0 +1,12 @@
+.container {
+  .field {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    border-radius: 8px;
+  }
+
+  .table-name {
+    display: flex;
+  }
+}

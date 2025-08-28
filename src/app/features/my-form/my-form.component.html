@@ -1,0 +1,15 @@
+<div class="container">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <label for="Name" class="field">
+      <span>Name</span>
+      <input type="text" formControlName="name" placeholder="Jane Doe">
+    </label>
+  </form>
+
+  <table>
+    <thead class="table-name">List Names</thead>
+    <tbody *ngFor="let name of listNames">
+      <tr>{{ name }}</tr>
+    </tbody>
+  </table>
+</div>
